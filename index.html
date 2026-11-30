@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REDWHITE FASHION - 100 Mẫu Thời Trang Hot nhất</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f4f6f8;
+            color: #333;
+        }
+        header {
+            background-color: #d32f2f;
+            color: #fff;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        .search-bar {
+            display: flex;
+            width: 40%;
+        }
+        .search-bar input {
+            width: 100%;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            outline: none;
+            font-size: 14px;
+        }
+        .search-bar button {
+            padding: 10px 20px;
+            background-color: #b71c1c;
+            color: white;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .search-bar button:hover {
+            background-color: #9a0007;
+        }
+        .nav-categories {
+            background-color: #fff;
+            padding: 15px 40px;
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            border-bottom: 1px solid #e0e0e0;
+            position: sticky;
+            top: 73px;
+            z-index: 999;
+        }
+        .cat-btn {
+            padding: 8px 16px;
+            background-color: #f0f0f0;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            white-space: nowrap;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .cat-btn.active, .cat-btn:hover {
+            background-color: #d32f2f;
+            color: #fff;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #b71c1c;
+            border-left: 5px solid #d32f2f;
+            padding-left: 10px;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .product-card {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+        .product-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            background-color: #eee;
+        }
+        .product-info {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .product-stt {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 5px;
+        }
+        .product-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #222;
+        }
+        .product-desc {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 15px;
+            flex-grow: 1;
+            line-height: 1.4;
+        }
+        .btn-buy {
+            width: 100%;
+            padding: 10px;
+            background-color: #d32f2f;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-buy:hover {
+            background-color: #b71c1c;
+        }
+        footer {
+            background-color: #212121;
+            color: #fff;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">REDWHITE FASHION</div>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Tìm kiếm trong 100 sản phẩm..." onkeyup="filterProducts()">
+            <button onclick="filterProducts()">Tìm kiếm</button>
+        </div>
+    </header>
+
+    <div class="nav-categories">
+        <button class="cat-btn active" onclick="filterCategory('all')">Tất cả (100)</button>
+        <button class="cat-btn" onclick="filterCategory('nu')">Thời trang nữ</button>
+        <button class="cat-btn" onclick="filterCategory('nam')">Thời trang nam</button>
+        <button class="cat-btn" onclick="filterCategory('dobo')">Đồ bộ & Set nữ</button>
+        <button class="cat-btn" onclick="filterCategory('thethao')">Thời trang thể thao</button>
+        <button class="cat-btn" onclick="filterCategory('mualanh')">Thời trang mùa lạnh</button>
+        <button class="cat-btn" onclick="filterCategory('treem')">Thời trang trẻ em</button>
+        <button class="cat-btn" onclick="filterCategory('dutiec')">Truyền thống & Dự tiệc</button>
+    </div>
+
+    <div class="container">
+        <div class="section-title">DANH SÁCH 100 SẢN PHẨM THỜI TRANG</div>
+        <div class="product-grid" id="productGrid">
+            <!-- Sản phẩm sẽ được khởi tạo tự động bằng JavaScript -->
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 REDWHITE FASHION - Cửa hàng Thời trang Online Uy tín</p>
+    </footer>
+
+    <script>
+        const products = [
+            // 1. Thời trang nữ (1 - 25)
+            { stt: 1, cat: "nu", name: "Áo thun nữ basic", desc: "Cotton mềm, kiểu dáng đơn giản, dễ phối đồ.", img: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=500" },
+            { stt: 2, cat: "nu", name: "Áo croptop ôm", desc: "Tôn dáng, phù hợp giới trẻ.", img: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=500" },
+            { stt: 3, cat: "nu", name: "Áo croptop rộng", desc: "Phong cách năng động, cá tính.", img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500" },
+            { stt: 4, cat: "nu", name: "Áo kiểu cổ vuông", desc: "Thiết kế nữ tính, thanh lịch.", img: "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=500" },
+            { stt: 5, cat: "nu", name: "Áo sơ mi nữ oversize", desc: "Rộng rãi, mặc đi học và đi làm.", img: "https://images.unsplash.com/photo-1598554747436-c9293d6a588f?w=500" },
+            { stt: 6, cat: "nu", name: "Áo sơ mi trắng", desc: "Dễ phối với chân váy và quần jeans.", img: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=500" },
+            { stt: 7, cat: "nu", name: "Áo cardigan mỏng", desc: "Phù hợp thời tiết se lạnh.", img: "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=500" },
+            { stt: 8, cat: "nu", name: "Áo len nữ", desc: "Chất liệu mềm, kiểu dáng trẻ trung.", img: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=500" },
+            { stt: 9, cat: "nu", name: "Áo trễ vai", desc: "Phong cách nữ tính, quyến rũ.", img: "https://images.unsplash.com/photo-1516762689617-e1cffcef479d?w=500" },
+            { stt: 10, cat: "nu", name: "Áo hai dây", desc: "Phù hợp mùa hè.", img: "https://images.unsplash.com/photo-1523381294911-8d3cead13475?w=500" },
+            { stt: 11, cat: "nu", name: "Váy hoa nhí", desc: "Nhẹ nhàng, phong cách Hàn Quốc.", img: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=500" },
+            { stt: 12, cat: "nu", name: "Váy chữ A", desc: "Tạo cảm giác cân đối cho vóc dáng.", img: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=500" },
+            { stt: 13, cat: "nu", name: "Váy maxi", desc: "Phù hợp đi biển, du lịch.", img: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500" },
+            { stt: 14, cat: "nu", name: "Váy body", desc: "Ôm dáng, phong cách hiện đại.", img: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=500" },
+            { stt: 15, cat: "nu", name: "Váy sơ mi", desc: "Thanh lịch, dễ mặc.", img: "https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=500" },
+            { stt: 16, cat: "nu", name: "Chân váy chữ A", desc: "Dễ phối cùng áo thun.", img: "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=500" },
+            { stt: 17, cat: "nu", name: "Chân váy xếp ly", desc: "Phong cách trẻ trung.", img: "https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=500" },
+            { stt: 18, cat: "nu", name: "Chân váy dài", desc: "Thanh lịch, kín đáo.", img: "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=500" },
+            { stt: 19, cat: "nu", name: "Quần jeans ống rộng", desc: "Trẻ trung, dễ phối đồ.", img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500" },
+            { stt: 20, cat: "nu", name: "Quần jeans ống suông", desc: "Kiểu dáng cơ bản, dễ bán.", img: "https://images.unsplash.com/photo-1582552938357-32b906df40cb?w=500" },
+            { stt: 21, cat: "nu", name: "Quần short nữ", desc: "Phù hợp mùa hè.", img: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=500" },
+            { stt: 22, cat: "nu", name: "Quần tây nữ", desc: "Phù hợp công sở.", img: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=500" },
+            { stt: 23, cat: "nu", name: "Quần ống loe", desc: "Phong cách thời trang cá tính.", img: "https://images.unsplash.com/photo-1509551388413-e18d0ac5d495?w=500" },
+            { stt: 24, cat: "nu", name: "Áo blazer nữ", desc: "Phù hợp công sở và dự tiệc.", img: "https://images.unsplash.com/photo-1548624149-f1b96a932938?w=500" },
+            { stt: 25, cat: "nu", name: "Áo khoác chống nắng", desc: "Thiết thực, phù hợp khí hậu Việt Nam.", img: "https://images.unsplash.com/photo-1544441893-675973e31985?w=500" },
+
+            // 2. Thời trang nam (26 - 45)
+            { stt: 26, cat: "nam", name: "Áo thun nam basic", desc: "Cotton thoáng mát, dễ mặc.", img: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=500" },
+            { stt: 27, cat: "nam", name: "Áo thun oversize", desc: "Form rộng, phong cách streetwear.", img: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=500" },
+            { stt: 28, cat: "nam", name: "Áo polo nam", desc: "Lịch sự, phù hợp nhiều hoàn cảnh.", img: "https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?w=500" },
+            { stt: 29, cat: "nam", name: "Áo polo phối viền", desc: "Thiết kế trẻ trung.", img: "https://images.unsplash.com/photo-1625910513413-7e129f121d5c?w=500" },
+            { stt: 30, cat: "nam", name: "Áo sơ mi trắng nam", desc: "Phù hợp đi học, đi làm.", img: "https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?w=500" },
+            { stt: 31, cat: "nam", name: "Áo sơ mi linen", desc: "Thoáng mát, thích hợp mùa hè.", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500" },
+            { stt: 32, cat: "nam", name: "Áo sơ mi caro", desc: "Phong cách năng động.", img: "https://images.unsplash.com/photo-1607345366928-199ea26cfe3e?w=500" },
+            { stt: 33, cat: "nam", name: "Áo sơ mi oversize", desc: "Phù hợp giới trẻ.", img: "https://images.unsplash.com/photo-1603252109303-2751441dd157?w=500" },
+            { stt: 34, cat: "nam", name: "Áo hoodie nam", desc: "Phong cách thể thao.", img: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=500" },
+            { stt: 35, cat: "nam", name: "Áo sweater nam", desc: "Dễ phối cùng quần jeans.", img: "https://images.unsplash.com/photo-1614975059251-992f11792b9f?w=500" },
+            { stt: 36, cat: "nam", name: "Áo khoác bomber", desc: "Phong cách cá tính.", img: "https://images.unsplash.com/photo-1495105787522-5334e3ffa0ef?w=500" },
+            { stt: 37, cat: "nam", name: "Áo khoác denim", desc: "Bền, dễ phối đồ.", img: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=500" },
+            { stt: 38, cat: "nam", name: "Áo khoác gió", desc: "Nhẹ, tiện lợi.", img: "https://images.unsplash.com/photo-1544441893-675973e31985?w=500" },
+            { stt: 39, cat: "nam", name: "Quần jeans nam ống suông", desc: "Kiểu dáng phổ biến.", img: "https://images.unsplash.com/photo-1542272604-780c96856592?w=500" },
+            { stt: 40, cat: "nam", name: "Quần jeans nam slim fit", desc: "Ôm vừa, tôn dáng.", img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500" },
+            { stt: 41, cat: "nam", name: "Quần kaki nam", desc: "Phù hợp đi làm và đi chơi.", img: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=500" },
+            { stt: 42, cat: "nam", name: "Quần tây nam", desc: "Phong cách lịch sự.", img: "https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?w=500" },
+            { stt: 43, cat: "nam", name: "Quần jogger nam", desc: "Thoải mái, năng động.", img: "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=500" },
+            { stt: 44, cat: "nam", name: "Quần short nam", desc: "Phù hợp mùa hè.", img: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=500" },
+            { stt: 45, cat: "nam", name: "Bộ đồ nam casual", desc: "Áo và quần đồng bộ, tiện phối.", img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=500" },
+
+            // 3. Đồ bộ và set quần áo nữ (46 - 60)
+            { stt: 46, cat: "dobo", name: "Set áo croptop và quần ống rộng", desc: "Trẻ trung, tôn dáng.", img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500" },
+            { stt: 47, cat: "dobo", name: "Set áo thun và quần short", desc: "Thoải mái, phù hợp mùa hè.", img: "https://images.unsplash.com/photo-1523381294911-8d3cead13475?w=500" },
+            { stt: 48, cat: "dobo", name: "Set áo sơ mi và quần short", desc: "Phong cách thanh lịch.", img: "https://images.unsplash.com/photo-1598554747436-c9293d6a588f?w=500" },
+            { stt: 49, cat: "dobo", name: "Set áo kiểu và chân váy", desc: "Nữ tính, dễ mặc.", img: "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=500" },
+            { stt: 50, cat: "dobo", name: "Set áo blazer và quần tây", desc: "Phù hợp công sở.", img: "https://images.unsplash.com/photo-1548624149-f1b96a932938?w=500" },
+            { stt: 51, cat: "dobo", name: "Set áo len và chân váy", desc: "Phù hợp thời tiết lạnh.", img: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=500" },
+            { stt: 52, cat: "dobo", name: "Set cardigan và váy", desc: "Phong cách Hàn Quốc.", img: "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=500" },
+            { stt: 53, cat: "dobo", name: "Set đồ mặc nhà cotton", desc: "Mềm mại, thoáng mát.", img: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=500" },
+            { stt: 54, cat: "dobo", name: "Set đồ ngủ lụa", desc: "Nhẹ, mềm và sang trọng.", img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=500" },
+            { stt: 55, cat: "dobo", name: "Set pijama ngắn", desc: "Phù hợp mùa nóng.", img: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=500" },
+            { stt: 56, cat: "dobo", name: "Set pijama dài", desc: "Phù hợp mặc ngủ quanh năm.", img: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=500" },
+            { stt: 57, cat: "dobo", name: "Set đồ bộ lửng", desc: "Thoải mái khi ở nhà.", img: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=500" },
+            { stt: 58, cat: "dobo", name: "Set đồ bộ bigsize", desc: "Phù hợp nhiều vóc dáng.", img: "https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=500" },
+            { stt: 59, cat: "dobo", name: "Set đồ thể thao nữ", desc: "Co giãn, phù hợp vận động.", img: "https://images.unsplash.com/photo-1518310383802-640c2de311b2?w=500" },
+            { stt: 60, cat: "dobo", name: "Set áo gile và quần dài", desc: "Phong cách hiện đại, thanh lịch.", img: "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=500" },
+
+            // 4. Thời trang thể thao (61 - 70)
+            { stt: 61, cat: "thethao", name: "Áo thun thể thao nam", desc: "Vải nhanh khô, thoáng khí.", img: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=500" },
+            { stt: 62, cat: "thethao", name: "Áo thun thể thao nữ", desc: "Co giãn, nhẹ và thoải mái.", img: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=500" },
+            { stt: 63, cat: "thethao", name: "Áo croptop tập gym", desc: "Ôm vừa cơ thể, dễ vận động.", img: "https://images.unsplash.com/photo-1518310383802-640c2de311b2?w=500" },
+            { stt: 64, cat: "thethao", name: "Áo bra thể thao", desc: "Hỗ trợ khi tập luyện.", img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=500" },
+            { stt: 65, cat: "thethao", name: "Quần legging nữ", desc: "Co giãn, phù hợp yoga và gym.", img: "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=500" },
+            { stt: 66, cat: "thethao", name: "Quần short tập gym nam", desc: "Nhẹ, thoáng mát.", img: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=500" },
+            { stt: 67, cat: "thethao", name: "Quần jogger thể thao", desc: "Phù hợp tập luyện và đi chơi.", img: "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=500" },
+            { stt: 68, cat: "thethao", name: "Bộ tracksuit nam", desc: "Áo khoác và quần thể thao đồng bộ.", img: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=500" },
+            { stt: 69, cat: "thethao", name: "Bộ tracksuit nữ", desc: "Năng động, tiện dụng.", img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500" },
+            { stt: 70, cat: "thethao", name: "Áo khoác thể thao chống nắng", desc: "Nhẹ, nhanh khô, tiện đi ngoài trời.", img: "https://images.unsplash.com/photo-1544441893-675973e31985?w=500" },
+
+            // 5. Thời trang mùa lạnh (71 - 80)
+            { stt: 71, cat: "mualanh", name: "Áo hoodie nữ", desc: "Form rộng, trẻ trung.", img: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=500" },
+            { stt: 72, cat: "mualanh", name: "Áo hoodie nam", desc: "Phong cách đường phố.", img: "https://images.unsplash.com/photo-1509967419530-da38b4704bc6?w=500" },
+            { stt: 73, cat: "mualanh", name: "Áo sweater nữ", desc: "Thiết kế đơn giản, dễ phối.", img: "https://images.unsplash.com/photo-1614975059251-992f11792b9f?w=500" },
+            { stt: 74, cat: "mualanh", name: "Áo sweater nam", desc: "Phù hợp đi học, đi chơi.", img: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=500" },
+            { stt: 75, cat: "mualanh", name: "Áo khoác phao nữ", desc: "Giữ ấm tốt, phù hợp mùa đông.", img: "https://images.unsplash.com/photo-1544441893-675973e31985?w=500" },
+            { stt: 76, cat: "mualanh", name: "Áo khoác phao nam", desc: "Thiết kế khỏe khoắn.", img: "https://images.unsplash.com/photo-1495105787522-5334e3ffa0ef?w=500" },
+            { stt: 77, cat: "mualanh", name: "Áo khoác dạ nữ", desc: "Thanh lịch, sang trọng.", img: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=500" },
+            { stt: 78, cat: "mualanh", name: "Áo măng tô nữ", desc: "Phong cách Hàn Quốc.", img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500" },
+            { stt: 79, cat: "mualanh", name: "Áo len cổ lọ", desc: "Giữ ấm và dễ phối đồ.", img: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=500" },
+            { stt: 80, cat: "mualanh", name: "Áo cardigan dày", desc: "Phù hợp thời tiết lạnh.", img: "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=500" },
+
+            // 6. Thời trang trẻ em (81 - 90)
+            { stt: 81, cat: "treem", name: "Áo thun trẻ em", desc: "Cotton mềm, dễ giặt.", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=500" },
+            { stt: 82, cat: "treem", name: "Áo polo trẻ em", desc: "Lịch sự, phù hợp đi học và đi chơi.", img: "https://images.unsplash.com/photo-1503944583220-79d8926ad5e2?w=500" },
+            { stt: 83, cat: "treem", name: "Váy công chúa bé gái", desc: "Kiểu dáng đáng yêu.", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=500" },
+            { stt: 84, cat: "treem", name: "Váy hoa bé gái", desc: "Nhẹ nhàng, nữ tính.", img: "https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?w=500" },
+            { stt: 85, cat: "treem", name: "Bộ đồ bé trai", desc: "Áo và quần đồng bộ.", img: "https://images.unsplash.com/photo-1503944583220-79d8926ad5e2?w=500" },
+            { stt: 86, cat: "treem", name: "Bộ đồ bé gái", desc: "Màu sắc tươi sáng, dễ thương.", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=500" },
+            { stt: 87, cat: "treem", name: "Bộ đồ sơ sinh cotton", desc: "Mềm mại, ưu tiên chất liệu an toàn.", img: "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=500" },
+            { stt: 88, cat: "treem", name: "Body suit em bé", desc: "Tiện lợi cho trẻ nhỏ.", img: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=500" },
+            { stt: 89, cat: "treem", name: "Áo khoác trẻ em", desc: "Giữ ấm, chống gió.", img: "https://images.unsplash.com/photo-1544441893-675973e31985?w=500" },
+            { stt: 90, cat: "treem", name: "Bộ đồ thể thao trẻ em", desc: "Phù hợp vui chơi và vận động.", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=500" },
+
+            // 7. Truyền thống & Dự tiệc (91 - 100)
+            { stt: 91, cat: "dutiec", name: "Áo dài truyền thống", desc: "Phù hợp lễ Tết và sự kiện.", img: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=500" },
+            { stt: 92, cat: "dutiec", name: "Áo dài cách tân", desc: "Kết hợp truyền thống và hiện đại.", img: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=500" },
+            { stt: 93, cat: "dutiec", name: "Áo dài học sinh", desc: "Thiết kế kín đáo, thanh lịch.", img: "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=500" },
+            { stt: 94, cat: "dutiec", name: "Áo bà ba", desc: "Phù hợp sinh hoạt và sự kiện truyền thống.", img: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=500" },
+            { stt: 95, cat: "dutiec", name: "Váy dự tiệc dáng dài", desc: "Sang trọng, nổi bật.", img: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=500" },
+            { stt: 96, cat: "dutiec", name: "Váy body dự tiệc", desc: "Tôn đường nét cơ thể.", img: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500" },
+            { stt: 97, cat: "dutiec", name: "Váy công chúa", desc: "Phù hợp tiệc cưới và sự kiện.", img: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=500" },
+            { stt: 98, cat: "dutiec", name: "Váy trễ vai dự tiệc", desc: "Nữ tính, hiện đại.", img: "https://images.unsplash.com/photo-1516762689617-e1cffcef479d?w=500" },
+            { stt: 99, cat: "dutiec", name: "Đầm chữ A thanh lịch", desc: "Phù hợp nhiều độ tuổi.", img: "https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=500" },
+            { stt: 100, cat: "dutiec", name: "Đầm maxi dự tiệc", desc: "Thiết kế nổi bật, sang trọng.", img: "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=500" }
+        ];
+
+        let currentCategory = 'all';
+
+        function renderProducts(items) {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = '';
+            
+            if (items.length === 0) {
+                grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; padding: 40px; color: #888;">Không tìm thấy sản phẩm phù hợp.</p>';
+                return;
+            }
+
+            items.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <img class="product-img" src="${p.img}" alt="${p.name}" loading="lazy">
+                    <div class="product-info">
+                        <div class="product-stt">Sản phẩm #${p.stt}</div>
+                        <div class="product-title">${p.name}</div>
+                        <div class="product-desc">${p.desc}</div>
+                        <button class="btn-buy" onclick="alert('Đã thêm sản phẩm #${p.stt} (${p.name}) vào giỏ hàng!')">Thêm Vào Giỏ</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            filterProducts();
+        }
+
+        function filterProducts() {
+            const keyword = document.getElementById('searchInput').value.toLowerCase().trim();
+            let filtered = products;
+
+            if (currentCategory !== 'all') {
+                filtered = filtered.filter(p => p.cat === currentCategory);
+            }
+
+            if (keyword !== '') {
+                filtered = filtered.filter(p => 
+                    p.name.toLowerCase().includes(keyword) || 
+                    p.desc.toLowerCase().includes(keyword) ||
+                    p.stt.toString() === keyword
+                );
+            }
+
+            renderProducts(filtered);
+        }
+
+        // Khởi tạo render lần đầu
+        renderProducts(products);
+    </script>
+</body>
+</html>
